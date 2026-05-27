@@ -1,0 +1,44 @@
+[
+  {
+    "rule_id": "R001",
+    "name": "SSH Brute-Force Attempt",
+    "event_type": "ssh_login",
+    "status": "failed",
+    "threshold": 3,
+    "time_window": 10,
+    "severity": "MEDIUM",
+    "mitre_technique": "T1110 (Brute Force)",
+    "description": "Multiple failed SSH login attempts from a single source IP."
+  },
+  {
+    "rule_id": "R002",
+    "name": "Host Compromise Detected",
+    "severity": "CRITICAL",
+    "mitre_technique": "T1078 (Valid Accounts)",
+    "description": "Successful login immediately after a series of failed attempts from the same IP."
+  },
+  {
+    "rule_id": "R003",
+    "name": "Data Exfiltration Suspected",
+    "event_type": "firewall",
+    "severity": "HIGH",
+    "mitre_technique": "T1048 (Exfiltration Over Alternative Protocol)",
+    "description": "Abnormally large outbound data transfer detected from an internal host."
+  },
+  {
+    "rule_id": "R004",
+    "name": "Web Application Attack Detected",
+    "event_type": "web_server",
+    "severity": "HIGH",
+    "mitre_technique": "T1190 (Exploit Public-Facing Application)",
+    "description": "Malicious signature (SQLi/XSS/Traversal) detected in HTTP request."
+  },
+  {
+    "rule_id": "R005",
+    "name": "Suspicious Process Execution",
+    "event_type": "endpoint_edr",
+    "severity": "CRITICAL",
+    "mitre_technique": "T1059 (Command and Scripting Interpreter)",
+    "description": "High-risk hacking tool or unauthorized script execution detected on local host."
+  }
+]
